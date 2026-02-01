@@ -33,11 +33,6 @@ def get_books():
 # Update - 'PUT'
 # Delete - 'DELETE'
 
-@app.route('/Books/<id>', methods=['GET')
-def get_book(id):
-    book = Book.query.get_or_404(id)
-    return {'Book Title':book.book_name, 'Author':book.author, 'Publisher':book.publisher}
-
 @app.route('/Books', methods=['POST'])
 def add_book():
     book = Book(book_name=request.json['Book Title'], author=request.json['Author'], publisher=request.json['Publisher'])
@@ -45,14 +40,10 @@ def add_book():
     db.session.commit()
     return {'id': book.id}
 
-@app.route('/Books/<id>', methods=['DELETE'])
-def delete_book():
-    book = Book.query.get(id)
-    if book is None:
-        return {'Error': 'Book not found'}
-    db.session.delete(book)
-    db.session.commit()
-    return {'Message': 'Delete method complete'}
+@app.route('/Books/<id>', methods=['GET'])
+def get_book(id):
+    book = Book.query.get_or_404(id)
+    return {'Book Title':book.book_name, 'Author':book.author, 'Publisher':book.publisher}
 
 @app.route('/Books/<id>', methods = ['PUT'])
 def update_book():
@@ -69,7 +60,18 @@ def update_book():
     db.session.commit()
     return {'id': book.id, 'Message': 'Update complete'}
 
+@app.route('/Books/<id>', methods=['DELETE'])
+def delete_book():
+    book = Book.query.get(id)
+    if book is None:
+        return {'Error': 'Book not found'}
+    db.session.delete(book)
+    db.session.commit()
+    return {'Message': 'Delete method complete'}
+
+
 if __name__ == '__main__':
     with app.app_context():
         db.create_tables()
     app.run(debug=True)
+
