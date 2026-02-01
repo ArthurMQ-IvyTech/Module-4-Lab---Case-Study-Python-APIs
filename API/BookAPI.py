@@ -27,7 +27,13 @@ def get_books():
         output.append(book_data)
     return {"books": output}
 
-@app.route('/Books/<id>')
+# CRUD methods
+# Create - 'POST'
+# Read - 'GET'
+# Update - 'PUT'
+# Delete - 'DELETE'
+
+@app.route('/Books/<id>', methods=['GET')
 def get_book(id):
     book = Book.query.get_or_404(id)
     return {'Book Title':book.book_name, 'Author':book.author, 'Publisher':book.publisher}
@@ -39,7 +45,7 @@ def add_book():
     db.session.commit()
     return {'id': book.id}
 
-@app.route('/Books/<id>', methods=["DELETE"])
+@app.route('/Books/<id>', methods=['DELETE'])
 def delete_book():
     book = Book.query.get(id)
     if book is None:
@@ -48,7 +54,7 @@ def delete_book():
     db.session.commit()
     return {'Message': 'Delete method complete'}
 
-@app.route('/Books/<id>', methods = ["PUT"])
+@app.route('/Books/<id>', methods = ['PUT'])
 def update_book():
     book = Book.query.get(id)
     if book is None:
